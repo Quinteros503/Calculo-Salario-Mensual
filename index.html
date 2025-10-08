@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Salario</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_El_Salvador.svg" alt="Bandera de El Salvador" class="bandera">
+            Calculadora de Salario
+        </h1>
+
+        <label for="salario">Ingresa tu salario mensual (USD):</label>
+        <input type="number" id="salario" placeholder="Ejemplo: $800" />
+
+        <button id="calcular">Calcular</button>
+
+        <div id="resultados">
+
+            <p>Afp trabajador: <span id="afpTrabajador">0</span></p>
+            <small>El descuento de AFP es igual al 7.25% de tu salario.</small>
+            <small>(Art. 16. "Ley Integral Del Sistema de Pensiones").</small>
+
+            <p>Afp patrón: <span id="afpPatron">0</span></p>
+            <small>Aporte a AFP hecho por tu empleador, equivale al 8.75% de tu salario mensual,</small>
+            <small>esta cantidad no se resta del monto que recibirás a final de mes</small>
+            <small>(Art. 16. "Ley Integral Del Sistema de Pensiones").</small>
+
+            <p>Isss trabajador: <span id="isssTrabajador">0</span></p>
+            <small>El descuento de ISSS es igual al 3% de tu salario,</small>
+            <small>con un máximo de $30 mensuales, según párrafo dos del artículo 29,</small>
+            <small>del capítulo 4, de ley de seguro social y sus reglamentos.</small>
+
+            <p>Isss patrón: <span id="isssPatron">0</span></p>
+            <small>Aporte a ISSS hecho por tu empleador, equivale al 7.50% de tu salario mensual,</small>
+            <small>según párrafo 2 del artículo 29, del capítulo 4,</small>
+            <small>de ley de seguro social y sus reglamentos.</small>
+
+            <p>Descuentos totales: <span id="descuentosTotales">0</span></p>
+            <small>Es la suma de lo que se te descuenta de Isss y Afp como empleado.</small>
+
+            <p>Salario líquido mensual: <span id="salarioLiquido">0</span></p>
+            <small>Este es el monto que recibirás a final de mes,</small>
+            <small>después de los descuentos de ley.</small>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 CalculadoraSV | Desarrollado por 
+            <a href="https://github.com/Quinteros503" target="_blank">Quinteros503</a>
+        </p>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

@@ -1,60 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora de Salario</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Salario SV</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_El_Salvador.svg" type="image/svg+xml" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
 </head>
+
 <body>
-    <div class="container">
-        <h1>
-            <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_El_Salvador.svg" alt="Bandera de El Salvador" class="bandera">
-            Calculadora de Salario
-        </h1>
+  <button id="modo">🌙 Activar Modo Oscuro</button>
 
-        <label for="salario">Ingresa tu salario mensual (USD):</label>
-        <input type="text" id="salario" placeholder="Ejemplo: 1,200" />
+  <div class="container">
+    <h1 id="titulo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/34/Flag_of_El_Salvador.svg" alt="Bandera de El Salvador" class="bandera">
+      Calculadora de Salario SV
+    </h1>
 
-        <button id="calcular">Calcular</button>
+    <label for="salario" id="etiqueta">Ingresa tu salario mensual (USD):</label>
+    <input type="text" id="salario" placeholder="Ejemplo: 1,200" />
 
-        <div id="resultados">
+    <button id="calcular">Calcular</button>
 
-            <p>AFP Trabajador: <span id="afpTrabajador">0</span></p>
-            <small>El descuento de AFP es igual al 7.25% de tu salario.</small>
-            <small>(Art. 16. "Ley Integral Del Sistema de Pensiones").</small>
+    <section id="resultados">
 
-            <p>AFP Patrón: <span id="afpPatron">0</span></p>
-            <small>Aporte a AFP hecho por tu empleador, equivale al 8.75% de tu salario mensual,</small>
-            <small>esta cantidad no se resta del monto que recibirás a final de mes</small>
-            <small>(Art. 16. "Ley Integral Del Sistema de Pensiones").</small>
+      <div class="card">
+        <h3>AFP Trabajador</h3>
+        <p><span id="afpTrabajador">-$0.00</span></p>
+        <small>El descuento de AFP es igual al 7.25% de tu salario.</small>
+        <small>(Art. 16. "Ley Integral del Sistema de Pensiones").</small>
+      </div>
 
-            <p>ISSS Trabajador: <span id="isssTrabajador">0</span></p>
-            <small>El descuento de ISSS es igual al 3% de tu salario,</small>
-            <small>con un máximo de $30 mensuales, segun artículo 29,</small>
-            <small>del capítulo 4, de ley de seguro social y sus reglamentos.</small>
+      <div class="card">
+        <h3>AFP Patrón</h3>
+        <p><span id="afpPatron">-$0.00</span></p>
+        <small>Aporte a AFP hecho por tu empleador, equivale al 8.75% de tu salario mensual.</small>
+        <small>Esta cantidad no se resta del monto que recibirás a final de mes.</small>
+        <small>(Art. 16. "Ley Integral del Sistema de Pensiones").</small>
+      </div>
 
-            <p>ISSS Patrón: <span id="isssPatron">0</span></p>
-            <small>Aporte a ISSS hecho por tu empleador, equivale al 7.50% de tu salario mensual,</small>
-            <small>segun artículo 29, del capítulo 4,</small>
-            <small>de ley de seguro social y sus reglamentos.</small>
+      <div class="card">
+        <h3>ISSS Trabajador</h3>
+        <p><span id="isssTrabajador">-$0.00</span></p>
+        <small>El descuento de ISSS es igual al 3% de tu salario,</small>
+        <small>con un máximo de $30 mensuales, según artículo 29,</small>
+        <small>del capítulo IV, de la Ley del Seguro Social y sus reglamentos.</small>
+      </div>
 
-            <p>Descuentos Totales: <span id="descuentosTotales">0</span></p>
-            <small>Es la suma de lo que se te descuenta de ISSS y AFP como empleado.</small>
+      <div class="card">
+        <h3>ISSS Patrón</h3>
+        <p><span id="isssPatron">-$0.00</span></p>
+        <small>Aporte a ISSS hecho por tu empleador, equivale al 7.50% de tu salario mensual.</small>
+        <small>Según artículo 29, del capítulo IV,</small>
+        <small>de la Ley del Seguro Social y sus reglamentos.</small>
+      </div>
 
-            <p>Salario Líquido Mensual: <span id="salarioLiquido">0</span></p>
-            <small>Este es el monto que recibirás a final de mes,</small>
-            <small>después de los descuentos de ley.</small>
+      <div class="card total">
+        <h3>Descuentos Totales</h3>
+        <p><span id="descuentosTotales">-$0.00</span></p>
+        <small>Es la suma de los descuentos de ISSS y AFP que se te aplican como empleado.</small>
+      </div>
 
-        </div>
-    </div>
+      <div class="card liquido">
+        <h3>Salario Líquido Mensual</h3>
+        <p><span id="salarioLiquido">$0.00</span></p>
+        <small>Este es el monto que recibirás a final de mes,</small>
+        <small>después de los descuentos de ley aplicables.</small>
+      </div>
 
-    <footer>
-        <p>© 2025 CalculadoraSV | Desarrollado por 
-            <a href="https://github.com/Quinteros503" target="_blank">Quinteros503</a>
-        </p>
-    </footer>
+    </section>
+  </div>
 
-    <script src="main.js"></script>
+  <footer>
+    <p>© 2025 CalculadoraSV | Desarrollado por 
+      <a href="https://github.com/Quinteros503" target="_blank">Quinteros503</a>
+    </p>
+  </footer>
+
+  <script src="main.js"></script>
 </body>
 </html>
